@@ -2,7 +2,6 @@
 
 
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-    <!-- En haut du template -->
     <ConfirmModal
       v-model="showUnregisterModal"
       title="Se désinscrire ?"
@@ -50,7 +49,7 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
 
-        <!-- Contenu principal -->
+        <!-- Contenu principal sur l'evenement -->
         <div class="lg:col-span-2 space-y-8">
           <section>
             <h2 class="text-2xl font-bold text-gray-900 mb-4">À propos de cet évènement</h2>
@@ -177,21 +176,6 @@ const eventId = route.params.id
 
 const showUnregisterModal = ref(false)
 const isPastEvent = computed(() => isPastEventDate(event.value?.date))
-
-// async function fetchEventDetails() {
-//   try {
-//     const response = await api.get(`/events/${eventId}`)
-//     event.value = response.data
-//   } catch (e: any) {
-//     if (e.response && e.response.status === 404) {
-//       error.value = "Cet évènement n'existe pas ou a été supprimé."
-//     } else {
-//       error.value = "Erreur lors de la récupération de l'évènement."
-//     }
-//   } finally {
-//     isLoading.value = false
-//   }
-// }
 
 async function handleRegister() {
   if (!authStore.isLoggedIn) {

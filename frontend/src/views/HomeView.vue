@@ -1,7 +1,6 @@
 ﻿<template>
   <div class="min-h-screen bg-white">
 
-    <!-- ─── Hero ─── -->
     <section
       class="border-b border-gray-100 py-16 md:py-24 relative overflow-hidden"
       :style="{
@@ -10,7 +9,6 @@
         backgroundPosition: 'center',
       }"
     >
-      <!-- Overlay -->
       <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(235,245,230,0.88) 100%)" />
 
       <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
@@ -119,7 +117,7 @@
       </div>
     </section>
 
-    <!-- ─── Événements récents ─── -->
+    <!-- Événements récents -->
     <section class="py-14" style="background-color: #F2F5F0">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-end justify-between mb-8">
@@ -137,50 +135,7 @@
           </RouterLink>
         </div>
 
-        <!-- Cards grille -->
-        <!-- <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <div
-            v-for="event in mockEvents"
-            :key="event.id"
-            class="bg-white rounded-2xl border border-gray-100 overflow-hidden hover:border-[#A8C49E] hover:shadow-md transition-all group cursor-pointer"
-            @click="router.push(`/evenements/${event.id}`)"
-          >
-            <div class="h-40 overflow-hidden">
-              <img :src="event.imageUrl" :alt="event.title" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-            </div>
-            <div class="p-4">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-semibold px-2 py-0.5 rounded" style="background-color: #E0ECD9; color: #3D5C38">
-                  {{ event.category }}
-                </span>
-                <span class="text-xs font-semibold px-2 py-0.5 rounded" :style="event.price === 0 ? 'background-color: #E0ECD9; color: #3D5C38' : 'background-color: #FEF3DC; color: #7A4E10'">
-                  {{ event.price === 0 ? 'Gratuit' : `${event.price}€` }}
-                </span>
-              </div>
-              <h3 class="text-gray-900 font-bold text-sm mb-1 line-clamp-2 group-hover:text-[#4D6E47] transition-colors">
-                {{ event.title }}
-              </h3>
-              <p class="text-gray-500 text-xs mb-3 line-clamp-2">{{ event.description }}</p>
-              <div class="flex items-center justify-between text-xs text-gray-400">
-                <div class="flex items-center gap-1">
-                  <CalendarDays :size="12" />
-                  <span>{{ formatDate(event.date) }}</span>
-                </div>
-                <div class="flex items-center gap-1">
-                  <MapPin :size="12" />
-                  <span>{{ event.isOnline ? 'En ligne' : event.city }}</span>
-                </div>
-                <div class="flex items-center gap-1">
-                  <Users :size="12" />
-                  <span>{{ event.participantsCount }}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div> -->
-
-        
-        <!-- Cards grille -->
+          
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           <EventCard v-for="event in visibleEvents.slice(0, 3)" :key="event.id" :event="event" />
         </div>
@@ -201,7 +156,7 @@
       </div>
     </section>
 
-    <!-- ─── CTA organisateur ─── -->
+    <!--  organisateur  -->
     <section class="py-16 border-t border-gray-100">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
         <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl mb-6" style="background-color: #E5EDE0">
@@ -266,11 +221,11 @@ const categories = [
 
 const events = ref<any[]>([])
 
-// 1. On crée une variable réactive pour stocker les stats de l'API (avec 0 par défaut)
+// créer une variable réactive pour stocker les stats de l'API (avec 0 par défaut)
 const dbStats = ref({ events: 0, participants: 0, cities: 0 })
 
-// 2. On transforme ton tableau 'stats' en propriété "computed" 
-// pour qu'il se mette à jour tout seul quand la BDD répond !
+// transformer le tableau 'stats' en propriété "computed" 
+// pour qu'il se mette à jour tout seul quand la BDD répond
 const stats = computed(() => [
   { label: 'Évènements publiés', value: `${dbStats.value.events}`, icon: CalendarDays },
   { label: 'Participants actifs', value: `${dbStats.value.participants}`, icon: Users },
@@ -282,7 +237,7 @@ const visibleEvents = computed(() =>
 )
 
 onMounted(async () => {
-  // Récupération des événements
+  // Rrcupération des événements
   try {
     const response = await api.get('/events')
     events.value = response.data
@@ -290,7 +245,7 @@ onMounted(async () => {
     console.error('Erreur chargement événements', e)
   }
 
-  // 3. Appel de la nouvelle route backend pour les stats !
+  // appeler de la nouvelle route backend pour les stats
   try {
     const statsResponse = await api.get('/events/stats')
     dbStats.value = statsResponse.data

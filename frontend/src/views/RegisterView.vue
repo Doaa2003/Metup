@@ -1,6 +1,6 @@
 ﻿<template>
-  <!-- Exactement le même template que LoginView.vue -->
-  <!-- La seule différence est dans le script : isRegister démarre à true -->
+  <!-- même template que LoginView.vue -->
+  <!-- différence est dans le script : isRegister démarre à true -->
   <div v-if="success" class="min-h-screen bg-gray-50 flex items-center justify-center px-4">
     <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-10 max-w-sm w-full text-center">
       <div class="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4" style="background-color: #E5EDE0">
@@ -46,7 +46,7 @@
         </ul>
       </div>
       <div class="relative mt-8 pt-6 border-t" style="border-color: rgba(255,255,255,0.1)">
-        <p class="text-xs" style="color: #7A9A60">🌿 Plateforme éco-responsable — Hébergement neutre en carbone</p>
+        <p class="text-xs" style="color: #7A9A60"></p>
       </div>
     </div>
 
@@ -76,7 +76,6 @@
             </p>
           </div>
 
-          <!-- Toggle pill -->
           <div class="flex bg-gray-100 rounded-lg p-1 mb-6">
             <button
               v-for="tab in toggleTabs" :key="tab.label"
@@ -176,7 +175,7 @@ const router = useRouter()
 const route = useRoute()
 const authStore = useAuthStore()
 
-// La seule différence avec LoginView : démarre sur "Inscription"
+// LoginView démarre sur "Inscription"
 const isRegister = ref(true)
 
 const form = reactive({ firstName: '', lastName: '', email: '', password: '', confirm: '' })

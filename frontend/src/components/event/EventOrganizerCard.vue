@@ -16,7 +16,7 @@
           <h3 class="text-gray-900 mt-1.5 font-bold text-sm leading-snug">{{ event.title }}</h3>
         </div>
 
-        <!-- Meta -->
+        <!-- informations -->
         <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500">
           <span class="flex items-center gap-1">
             <CalendarDays :size="11" /> {{ formatDate(event.date) }}
@@ -26,7 +26,7 @@
           </span>
         </div>
 
-        <!-- Stats -->
+        <!-- like et participants -->
         <div class="flex items-center gap-4 text-xs text-gray-500">
           <span class="flex items-center gap-1">
             <Heart :size="11" class="text-primary" />

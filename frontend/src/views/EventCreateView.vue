@@ -57,7 +57,7 @@
         <div class="bg-white rounded-xl border border-gray-200 p-6 mb-5">
           <h2 class="text-gray-900 font-extrabold mb-5">{{ steps[currentStep] }}</h2>
 
-          <!-- Étape 0 : Informations -->
+          <!-- Informations -->
           <div v-if="currentStep === 0" class="space-y-5">
             <div>
               <label class="block text-sm text-gray-700 mb-1.5 font-semibold">Titre *</label>
@@ -97,7 +97,7 @@
             </div>
           </div>
 
-          <!-- Étape 1 : Date & Lieu -->
+          <!-- Date & Lieu -->
           <div v-if="currentStep === 1" class="space-y-5">
             <div class="grid grid-cols-3 gap-4">
               <div>
@@ -163,7 +163,7 @@
             </template>
           </div>
 
-          <!-- Étape 2 : Médias & Tags -->
+          <!-- image et tags -->
           <div v-if="currentStep === 2" class="space-y-6">
             <div>
               <label class="block text-sm text-gray-700 mb-1.5 font-semibold">Image de couverture (URL)</label>
@@ -212,7 +212,7 @@
             </div>
           </div>
 
-          <!-- Étape 3 : Aperçu -->
+          <!-- aperçu -->
           <div v-if="currentStep === 3" class="space-y-5">
             <div class="flex items-start gap-3 p-4 border border-amber-200 rounded-lg" style="background-color: #FFFBEB">
               <Info :size="15" class="text-amber-600 shrink-0 mt-0.5" />
@@ -260,7 +260,6 @@
           </div>
         </div>
 
-        <!-- Navigation -->
         <div class="flex items-center justify-between">
           <div>
             <button v-if="currentStep > 0" @click="currentStep--"

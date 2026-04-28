@@ -20,7 +20,7 @@
         </button>
       </div>
 
-      <!-- Stats -->
+      <!-- informations -->
       <div class="px-6 py-4 border-b border-gray-50 shrink-0">
         <div class="grid grid-cols-2 gap-3">
           <div class="rounded-xl text-center py-2.5 px-2 bg-primary-bg">
@@ -43,7 +43,7 @@
         </div>
       </div>
 
-      <!-- Liste -->
+      <!-- Liste des participants -->
       <div class="flex-1 overflow-y-auto px-6 py-3">
         <div v-if="loading" class="flex justify-center py-8">
           <div class="w-6 h-6 border-2 border-gray-200 border-t-primary rounded-full animate-spin" />

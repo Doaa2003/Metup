@@ -5,7 +5,7 @@
 
         <!-- Logo -->
         <RouterLink to="/" class="flex items-center gap-2 shrink-0 mr-2">
-          <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background-color: #6BAE38">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background-color: #7A9E6E">
             <CalendarDays :size="16" class="text-white" />
           </div>
           <span class="text-gray-900 hidden sm:block" style="font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em">
@@ -37,7 +37,6 @@
           </div>
         </form>
 
-        <!-- Nav links desktop -->
         <nav class="hidden lg:flex items-center gap-1 ml-2">
           <RouterLink
             v-for="link in navLinks"

@@ -9,7 +9,6 @@
       @confirm="confirmUnregister"
     />
 
-    <!-- Image -->
     <div class="relative overflow-hidden" style="height: 180px">
       <img
         v-if="event.imageUrl"
@@ -57,7 +56,7 @@
     <!-- Contenu -->
     <div class="p-4 flex flex-col flex-1">
       
-      <!-- Catégorie + Prix -->
+      <!-- Catégorie et Prix -->
       <div class="flex items-center gap-2 mb-2">
         <span class="px-2 py-0.5 rounded text-xs font-semibold"
           :style="{ backgroundColor: catStyle.bg, color: catStyle.text }">
