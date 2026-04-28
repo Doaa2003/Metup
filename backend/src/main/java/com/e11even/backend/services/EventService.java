@@ -7,6 +7,7 @@ import com.e11even.backend.models.User;
 import com.e11even.backend.repositories.EventRepository;
 import com.e11even.backend.repositories.LikeRepository;
 import com.e11even.backend.repositories.RegistrationRepository;
+import com.e11even.backend.repositories.UserRepository; 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -28,7 +29,10 @@ public class EventService {
     @Autowired
     private LikeRepository likeRepository;
 
-    // --- Helpers de sécurité ---
+    @Autowired
+    private UserRepository userRepository; 
+
+    //  Helpers de sécurité 
     
     private boolean isPastEvent(Event event) {
         if (event.getDate() == null) return false;
@@ -37,7 +41,7 @@ public class EventService {
         return normalizedEventDate.isBefore(now);
     }
 
-    // --- CRUD Événements ---
+    // CRUD Événements 
 
     public List<Event> search(String q, String category, String city, Boolean isOnline) {
         return eventRepository.search(q, category, city, isOnline);
@@ -94,7 +98,7 @@ public class EventService {
         eventRepository.delete(event);
     }
 
-    // --- Inscriptions ---
+    //  Inscriptions 
 
     public Map<String, Object> register(Long eventId, Long userId) {
         Event event = eventRepository.findById(eventId)
@@ -134,7 +138,7 @@ public class EventService {
         return result;
     }
 
-    // --- Likes ---
+    //  Likes 
 
     public Map<String, Object> like(Long eventId, Long userId) {
         Event event = eventRepository.findById(eventId)
@@ -158,5 +162,23 @@ public class EventService {
         result.put("liked", false);
         result.put("likesCount", likeRepository.countByEventId(eventId));
         return result;
+    }
+
+    //  Statistiques d'Accueil 
+
+    public Map<String, Long> getHomePageStats() {
+        long eventsCount = eventRepository.count();
+        long usersCount = userRepository.count();
+        long citiesCount = eventRepository.findAll().stream()
+                .map(Event::getCity)
+                .filter(city -> city != null && !city.isBlank() && !city.equalsIgnoreCase("En ligne"))
+                .distinct()
+                .count();
+
+        return Map.of(
+            "events", eventsCount,
+            "participants", usersCount,
+            "cities", citiesCount
+        );
     }
 }

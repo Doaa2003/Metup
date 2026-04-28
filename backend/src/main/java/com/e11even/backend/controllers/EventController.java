@@ -34,7 +34,7 @@ public class EventController {
     @Autowired
     private UserRepository userRepository;
 
-    // Repositories conservés uniquement pour la méthode enrichEvent et l'affichage des inscrits
+    // Repositories conservés pour les stats, enrichEvent et l'affichage des inscrits
     @Autowired
     private EventRepository eventRepository;
     @Autowired
@@ -60,6 +60,11 @@ public class EventController {
             event.setIsRegistered(registrationRepository.existsByUserIdAndEventId(userId, event.getId()));
             event.setIsLiked(likeRepository.existsByUserIdAndEventId(userId, event.getId()));
         }
+    }
+
+    @GetMapping("/stats")
+    public ResponseEntity<?> getStats() {
+        return ResponseEntity.ok(eventService.getHomePageStats());
     }
 
     // LISTE DES ÉVÈNEMENTS 
