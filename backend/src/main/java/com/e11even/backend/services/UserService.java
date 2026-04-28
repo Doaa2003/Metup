@@ -16,11 +16,13 @@ public class UserService {
     @Autowired
     private PasswordEncoder passwordEncoder; 
 
+    // Récupère un utilisateur via son adresse email
     public User findByEmail(String email) {
         return userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("Utilisateur introuvable"));
     }
 
+    // Met à jour les informations publiques du profil 
     public User update(Long id, User updated) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Utilisateur introuvable"));
@@ -31,6 +33,7 @@ public class UserService {
         return userRepository.save(user);
     }
 
+    // Met à jour l'email après vérification de la disponibilité et du mot de passe
     public User updateEmail(Long id, String newEmail, String password) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Utilisateur introuvable"));
@@ -45,6 +48,7 @@ public class UserService {
         return userRepository.save(user);
     }
 
+    // Modifie le mot de passe après vérification de l'ancien
     public User updatePassword(Long id, String currentPassword, String newPassword) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Utilisateur introuvable"));

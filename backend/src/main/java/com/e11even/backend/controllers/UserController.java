@@ -58,6 +58,7 @@ public class UserController {
     @Autowired
     private PasswordEncoder passwordEncoder; 
 
+    // Extrait l'utilisateur depuis le token JWT et vérifie qu'il est toujours actif
     private User getCurrentUser(String authHeader) {
         String token = authHeader.replace("Bearer ", "");
         String email = jwtUtils.getEmailFromJwtToken(token);
@@ -69,6 +70,7 @@ public class UserController {
         return user;
     }
 
+    // Récupère les informations du profil connecté
     @GetMapping("/me")
     public ResponseEntity<UserProfileResponse> getMe(
             @Parameter(hidden = true) @RequestHeader("Authorization") String authHeader) {
@@ -77,6 +79,7 @@ public class UserController {
         return ResponseEntity.ok(safeProfile);
     }
 
+    // Met à jour les informations publiques du profil
     @PutMapping("/me")
     public ResponseEntity<UserProfileResponse> updateMe(
             @Parameter(hidden = true) @RequestHeader("Authorization") String authHeader,
@@ -93,6 +96,7 @@ public class UserController {
         return ResponseEntity.ok(safeProfile);
     }
 
+    // Récupère les événements auxquels l'utilisateur participe
     @GetMapping("/me/registrations")
     public ResponseEntity<List<Event>> getMyRegistrations(
             @Parameter(hidden = true) @RequestHeader("Authorization") String authHeader) {
@@ -105,6 +109,7 @@ public class UserController {
         return ResponseEntity.ok(events);
     }
 
+    // Récupère les événements favoris de l'utilisateur
     @GetMapping("/me/likes")
     public ResponseEntity<List<Event>> getMyLikes(
             @Parameter(hidden = true) @RequestHeader("Authorization") String authHeader) {
@@ -117,6 +122,7 @@ public class UserController {
         return ResponseEntity.ok(events);
     }
 
+    // Met à jour l'email et regénère un nouveau token JWT
     @PutMapping("/me/email")
     public ResponseEntity<?> updateEmail(
             @Parameter(hidden = true) @RequestHeader("Authorization") String authHeader,
@@ -134,6 +140,7 @@ public class UserController {
         }
     }
 
+    // Met à jour le mot de passe du compte
     @PutMapping("/me/password")
     public ResponseEntity<?> updatePassword(
             @Parameter(hidden = true) @RequestHeader("Authorization") String authHeader,
@@ -147,6 +154,7 @@ public class UserController {
         }
     }
 
+    // Supprime le compte 
     @DeleteMapping("/me")
     public ResponseEntity<?> deleteAccount(
             @Parameter(hidden = true) @RequestHeader("Authorization") String authHeader,

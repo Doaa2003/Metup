@@ -31,15 +31,18 @@ public class AuthController {
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody RegisterRequest request) {
         try {
+            // prépare le nouvel utilisateur avec les données reçues
             User user = new User();
             user.setFirstName(request.getFirstName());
             user.setLastName(request.getLastName());
             user.setEmail(request.getEmail());
             user.setPassword(request.getPassword());
 
+            // sauvegarde en base et génère le token de session
             User newUser = authService.register(user);
             String token = jwtUtils.generateJwtToken(newUser.getEmail());
 
+            // prépare la réponse finale
             Map<String, Object> response = new HashMap<>();
             response.put("token", token);
             response.put("user", new UserProfileResponse(newUser));
@@ -55,6 +58,7 @@ public class AuthController {
     
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginRequest loginRequest) {
+        // vérifie que les champs obligatoires sont bien remplis
         if (loginRequest == null
                 || loginRequest.getEmail() == null || loginRequest.getEmail().isBlank()
                 || loginRequest.getPassword() == null || loginRequest.getPassword().isBlank()) {
@@ -71,8 +75,10 @@ public class AuthController {
                         .body(Map.of("error", "Email ou mot de passe incorrect"));
             }
 
+            // génère un nouveau token pour la connexion
             String token = jwtUtils.generateJwtToken(user.getEmail());
 
+            // renvoie le token et les infos propres de l'utilisateur
             Map<String, Object> response = new HashMap<>();
             response.put("token", token);
             response.put("user", new UserProfileResponse(user));

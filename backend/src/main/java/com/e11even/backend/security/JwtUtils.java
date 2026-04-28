@@ -18,12 +18,12 @@ public class JwtUtils {
     @Value("${app.jwtExpirationMs}")
     private int jwtExpirationMs;
 
-    // Convertit la chaîne de caractères en vraie clé cryptographique
+    // Convertit la chaîne de caractères en clé cryptographique
     private Key getSigningKey() {
         return Keys.hmacShaKeyFor(jwtSecret.getBytes());
     }
 
-    // Méthode pour FABRIQUER le token lors de la connexion
+    // Méthode pour fabriquer le token lors de la connexion
     public String generateJwtToken(String email) {
         return Jwts.builder()
                 .setSubject(email)
@@ -33,7 +33,7 @@ public class JwtUtils {
                 .compact();
     }
 
-    // Méthode pour LIRE le token et retrouver l'email de l'utilisateur
+    // Méthode pour lire le token et retrouver l'email de l'utilisateur
     public String getEmailFromJwtToken(String token) {
         return Jwts.parserBuilder()
                 .setSigningKey(getSigningKey())
@@ -43,7 +43,7 @@ public class JwtUtils {
                 .getSubject();
     }
 
-    // Méthode pour VÉRIFIER que le token n'est pas faux ou expiré
+    // Méthode pour vérifier que le token n'est pas faux ou expiré
     public boolean validateJwtToken(String authToken) {
         try {
             Jwts.parserBuilder().setSigningKey(getSigningKey()).build().parseClaimsJws(authToken);

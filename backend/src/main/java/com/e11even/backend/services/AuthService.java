@@ -16,11 +16,13 @@ public class AuthService {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
+    // Hash le mot de passe avant de sauvegarder le nouvel utilisateur
     public User register(User user) {
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         return userRepository.save(user);
     }
 
+    // Vérifie les identifiants et s'assure que le compte n'est pas désactivé
     public User login(String email, String password) {
         Optional<User> userOpt = userRepository.findByEmail(email);
 

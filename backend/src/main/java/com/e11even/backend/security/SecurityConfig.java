@@ -20,7 +20,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 @EnableWebSecurity
 public class SecurityConfig {
 
-    // (FILTRE JWT) 
+    // FILTRE JWT 
     @Autowired
     private AuthTokenFilter authTokenFilter;
 
@@ -63,7 +63,7 @@ public class SecurityConfig {
                 "http://localhost:5173",       // Pour le développement local
                 "http://192.168.75.120:5173",  // Pour la VM avec le port Vite
                 "http://192.168.75.120",       // Pour la VM en HTTP simple
-                "https://192.168.75.120"       // Pour la VM en HTTPS (sécurisé)
+                "https://192.168.75.120"       // Pour la VM en HTTPS 
         ));
 
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));

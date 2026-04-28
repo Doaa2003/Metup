@@ -28,7 +28,7 @@ public class AuthTokenFilter extends OncePerRequestFilter {
             // On cherche le token dans l'en-tête de la requête Frontend
             String jwt = parseJwt(request);
 
-            // Si on a trouvé un token et que la machine (JwtUtils) dit qu'il est valide...
+            // Si on a trouvé un token et que la machine (JwtUtils) dit qu'il est valide
             if (jwt != null && jwtUtils.validateJwtToken(jwt)) {
                 
                 // On extrait l'email caché dans le token
@@ -39,14 +39,14 @@ public class AuthTokenFilter extends OncePerRequestFilter {
                         email, null, new ArrayList<>());
                 authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 
-                // On accroche le badge sur la veste de l'utilisateur (SecurityContext)
+                // On accroche le badge sur la veste de l'utilisateur 
                 SecurityContextHolder.getContext().setAuthentication(authentication);
             }
         } catch (Exception e) {
             System.err.println("Impossible de vérifier le JWT : " + e.getMessage());
         }
 
-        // On laisse la requête continuer son chemin
+        // On laisse la requête continuer 
         filterChain.doFilter(request, response);
     }
 
