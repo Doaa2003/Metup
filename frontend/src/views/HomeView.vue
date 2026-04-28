@@ -238,13 +238,6 @@
 </template>
 
 <script setup lang="ts">
-// import { ref } from 'vue'
-// import { useRouter } from 'vue-router'
-// import {
-//   Search, ArrowRight, MapPin, Users, CalendarDays,
-//   TrendingUp, Plus, ChevronRight
-// } from 'lucide-vue-next'
-
 import { computed, ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import {
@@ -271,68 +264,38 @@ const categories = [
   { name: 'Cloud', svg: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>'}
 ]
 
-const stats = [
-  { label: 'Évènements publiés', value: '200+', icon: CalendarDays },
-  { label: 'Participants actifs', value: '15k+', icon: Users },
-  { label: 'Villes couvertes',   value: '30+',  icon: MapPin },
-]
-
-// Données mock temporaires — à remplacer par les appels API plus tard
-// const mockEvents = ref([
-//   {
-//     id: 1,
-//     title: 'Vue.js Paris Meetup #42',
-//     description: 'Soirée dédiée aux dernières nouveautés de Vue 3, Pinia et Nuxt 4.',
-//     date: '2025-04-15T19:00:00',
-//     city: 'Paris',
-//     isOnline: false,
-//     imageUrl: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=80',
-//     price: 0,
-//     category: 'Développement',
-//     participantsCount: 87,
-//     likesCount: 34,
-//   },
-//   {
-//     id: 2,
-//     title: 'Workshop Spring Boot & Docker',
-//     description: 'Apprenez à conteneuriser une application Spring Boot avec Docker Compose.',
-//     date: '2025-04-20T14:00:00',
-//     city: 'Lyon',
-//     isOnline: false,
-//     imageUrl: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=400&q=80',
-//     price: 15,
-//     category: 'Technologie',
-//     participantsCount: 32,
-//     likesCount: 21,
-//   },
-//   {
-//     id: 3,
-//     title: 'Introduction à la Cybersécurité',
-//     description: 'Découvrez les bases de la sécurité informatique et les bonnes pratiques.',
-//     date: '2025-04-25T18:30:00',
-//     city: 'En ligne',
-//     isOnline: true,
-//     imageUrl: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=400&q=80',
-//     price: 0,
-//     category: 'Sécurité',
-//     participantsCount: 156,
-//     likesCount: 89,
-//   },
-// ])
-
-
 const events = ref<any[]>([])
+
+// 1. On crée une variable réactive pour stocker les stats de l'API (avec 0 par défaut)
+const dbStats = ref({ events: 0, participants: 0, cities: 0 })
+
+// 2. On transforme ton tableau 'stats' en propriété "computed" 
+// pour qu'il se mette à jour tout seul quand la BDD répond !
+const stats = computed(() => [
+  { label: 'Évènements publiés', value: `${dbStats.value.events}`, icon: CalendarDays },
+  { label: 'Participants actifs', value: `${dbStats.value.participants}`, icon: Users },
+  { label: 'Villes couvertes',   value: `${dbStats.value.cities}`,  icon: MapPin },
+])
 
 const visibleEvents = computed(() =>
   events.value.filter((event) => isUpcomingEventDate(event.date))
 )
 
 onMounted(async () => {
+  // Récupération des événements
   try {
     const response = await api.get('/events')
     events.value = response.data
   } catch (e) {
     console.error('Erreur chargement événements', e)
+  }
+
+  // 3. Appel de la nouvelle route backend pour les stats !
+  try {
+    const statsResponse = await api.get('/events/stats')
+    dbStats.value = statsResponse.data
+  } catch (e) {
+    console.error('Erreur chargement statistiques', e)
   }
 })
 
@@ -340,14 +303,6 @@ function handleSearch() {
   const q = searchQuery.value.trim()
   router.push(q ? `/evenements?q=${encodeURIComponent(q)}` : '/evenements')
 }
-
-// function formatDate(dateStr: string): string {
-//   return new Date(dateStr).toLocaleDateString('fr-FR', {
-//     day: 'numeric',
-//     month: 'short',
-//     year: 'numeric',
-//   })
-// }
 
 function setTargetBackground(event: MouseEvent, color: string) {
   const target = event.currentTarget as HTMLElement | null
