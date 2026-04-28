@@ -168,7 +168,7 @@ public class EventService {
 
     public Map<String, Long> getHomePageStats() {
         long eventsCount = eventRepository.count();
-        long usersCount = userRepository.count();
+        long usersCount = userRepository.findAll().stream().filter(u -> !u.getIsDeleted()).count();
         long citiesCount = eventRepository.findAll().stream()
                 .map(Event::getCity)
                 .filter(city -> city != null && !city.isBlank() && !city.equalsIgnoreCase("En ligne"))
