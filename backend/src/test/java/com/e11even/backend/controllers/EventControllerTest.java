@@ -295,5 +295,9 @@ class EventControllerTest {
         ResponseEntity<?> response = eventController.getEventRegistrations(41L, "Bearer token");
 
         assertEquals(HttpStatus.FORBIDDEN, response.getStatusCode());
+        
+        // La ligne magique qui va rendre GitLab content !
+        Map<String, String> body = (Map<String, String>) response.getBody();
+        assertEquals("Action interdite : vous n'êtes pas autorisé à voir cette liste.", body.get("error"));
     }
 }
