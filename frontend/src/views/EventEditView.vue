@@ -74,13 +74,20 @@
 
             <div class="flex items-center gap-3">
               <button type="button" @click="form.isOnline = false"
-                class="flex-1 py-2.5 rounded-lg border text-sm font-semibold transition-colors"
-                :style="!form.isOnline ? 'border-color: #7A9E6E; background-color: #F2F5F0; color: #3D5C38' : 'border-color: #e5e7eb; color: #6b7280'"
-              >📍 En présentiel</button>
+                      class="flex-1 py-2.5 rounded-lg border text-sm font-semibold transition-colors flex items-center justify-center gap-2"
+                      :style="!form.isOnline ? 'border-color: #7A9E6E; background-color: #F2F5F0; color: #3D5C38' : 'border-color: #e5e7eb; color: #6b7280'"
+              >
+                <MapPin :size="18" :color="!form.isOnline ? '#6bae38' : '#6b7280'" />
+                En présentiel
+              </button>
+
               <button type="button" @click="form.isOnline = true"
-                class="flex-1 py-2.5 rounded-lg border text-sm font-semibold transition-colors"
-                :style="form.isOnline ? 'border-color: #7A9E6E; background-color: #F2F5F0; color: #3D5C38' : 'border-color: #e5e7eb; color: #6b7280'"
-              >🌐 En ligne</button>
+                      class="flex-1 py-2.5 rounded-lg border text-sm font-semibold transition-colors flex items-center justify-center gap-2"
+                      :style="form.isOnline ? 'border-color: #7A9E6E; background-color: #F2F5F0; color: #3D5C38' : 'border-color: #e5e7eb; color: #6b7280'"
+              >
+                <Globe :size="18" :color="form.isOnline ? '#6bae38' : '#6b7280'" />
+                En ligne
+              </button>
             </div>
 
             <div v-if="!form.isOnline" class="grid grid-cols-2 gap-3">
@@ -151,7 +158,7 @@
 <script setup lang="ts">
 import { ref, reactive, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { ArrowLeft, Trash2 } from 'lucide-vue-next'
+import { ArrowLeft, Trash2, MapPin, Globe } from 'lucide-vue-next'
 import api from '@/services/api'
 
 const route = useRoute()

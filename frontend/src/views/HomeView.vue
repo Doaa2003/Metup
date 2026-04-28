@@ -22,7 +22,7 @@
           <span style="color: #7A9E6E">évènement tech</span>
         </h1>
         <p class="text-gray-500 mb-10 max-w-xl mx-auto" style="font-size: 1.05rem; line-height: 1.7">
-          Workshops, conférences, meetups, hackathons — découvrez des évènements passionnants près de chez vous ou en ligne.
+          Workshops, conférences, meetups, hackathons - découvrez des évènements passionnants près de chez vous ou en ligne.
         </p>
 
         <!-- Search -->
