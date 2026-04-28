@@ -207,7 +207,7 @@ Le projet est déployé et accessible sur la machine virtuelle de démonstration
 
 | Service | URL |
 |---------|-----|
-| **Frontend (Site)** | http://192.168.75.120 |
+| **Frontend (Site)** | [https://192.168.75.120](https://192.168.75.120) |
 | **API REST** | http://192.168.75.120:8080 |
 | **Endpoints API** | http://192.168.75.120:8080/api/events |
 | **Swagger UI** | http://192.168.75.120:8080/swagger-ui/index.html |
