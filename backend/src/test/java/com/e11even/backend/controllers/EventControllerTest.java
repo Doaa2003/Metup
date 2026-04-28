@@ -295,5 +295,8 @@ class EventControllerTest {
         ResponseEntity<?> response = eventController.getEventRegistrations(41L, "Bearer token");
 
         assertEquals(HttpStatus.FORBIDDEN, response.getStatusCode());
+        // On vérifie qu'on a bien un message d'erreur JSON
+        Map<?, ?> body = assertInstanceOf(Map.class, response.getBody());
+        assertEquals("Action interdite : vous n'êtes pas le créateur.", body.get("error"));
     }
 }
