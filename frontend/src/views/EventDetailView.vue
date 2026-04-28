@@ -1,6 +1,6 @@
 ﻿<template>
 
-  
+
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <!-- En haut du template -->
     <ConfirmModal
@@ -11,7 +11,7 @@
       confirmColor="#ef4444"
       @confirm="confirmUnregister"
     />
-    
+
     <div v-if="isLoading" class="flex justify-center py-20">
       <div class="animate-spin rounded-full h-12 w-12 border-b-2" style="border-color: #7A9E6E"></div>
     </div>
@@ -25,7 +25,7 @@
     </div>
 
     <div v-else-if="event">
-      
+
       <div class="mb-6">
         <div class="text-[#7A9E6E] font-bold uppercase tracking-wide mb-2">
           {{ formatDate(event.date) }}
@@ -35,8 +35,8 @@
           <span v-if="event.category" class="bg-gray-100 px-3 py-1 rounded-full font-medium">
             {{ event.category }}
           </span>
-          <span v-if="event.online" class="bg-blue-50 text-blue-600 px-3 py-1 rounded-full font-medium">
-            💻 Évènement en ligne
+          <span v-if="event.online" class="bg-blue-50 text-blue-600 px-3 py-1 rounded-full font-medium flex items-center gap-1.5">
+            <Monitor :size="14" /> Évènement en ligne
           </span>
         </div>
       </div>
@@ -49,7 +49,7 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
-        
+
         <!-- Contenu principal -->
         <div class="lg:col-span-2 space-y-8">
           <section>
@@ -62,7 +62,7 @@
           <section v-if="!event.online">
             <h2 class="text-xl font-bold text-gray-900 mb-3">Lieu</h2>
             <div class="flex items-start gap-3 p-4 rounded-xl border border-gray-100" style="background-color: #F2F5F0">
-              <div class="text-xl">📍</div>
+              <MapPin :size="20" color="#6bae38" class="mt-0.5" />
               <div>
                 <div class="font-semibold text-gray-900">{{ event.location }}</div>
                 <div class="text-sm text-gray-500">{{ event.city }}</div>
@@ -74,7 +74,7 @@
         <!-- Sidebar -->
         <div class="lg:col-span-1">
           <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 sticky top-24">
-            
+
             <div class="flex justify-between items-center mb-6">
               <span class="text-gray-600 font-medium">Prix</span>
               <span class="text-2xl font-bold text-gray-900">
@@ -84,15 +84,15 @@
 
             <div class="space-y-4 mb-6">
               <div class="flex items-start gap-3">
-                <div class="text-xl">📍</div>
+                <MapPin :size="20" color="#6bae38" class="mt-0.5" />
                 <div>
                   <div class="font-medium text-gray-900">{{ event.city || 'Lieu non renseigné' }}</div>
                   <div class="text-sm text-gray-500">{{ event.location }}</div>
                 </div>
               </div>
-              
+
               <div class="flex items-start gap-3">
-                <div class="text-xl">👥</div>
+                <Users :size="20" color="#6bae38" class="mt-0.5" />
                 <div>
                   <div class="font-medium text-gray-900">Participants</div>
                   <div class="text-sm text-gray-500">
@@ -104,7 +104,7 @@
             </div>
 
             <!-- Bouton inscription -->
-            <button 
+            <button
               @click="handleRegister"
               :disabled="loadingRegister || isPastEvent"
               class="w-full py-3.5 px-4 font-bold rounded-xl shadow-sm transition-all"
@@ -128,7 +128,7 @@
               }">
               {{ isLiked ? '❤️ Aimé' : '🤍 J\'aime' }} · {{ event.likesCount || 0 }}
             </button>
-            
+
             <p v-if="!authStore.isLoggedIn" class="text-xs text-center text-gray-500 mt-3">
               Connectez-vous pour pouvoir participer.
             </p>
@@ -138,7 +138,10 @@
               v-if="authStore.user && (authStore.user.id === event.creatorId || authStore.user.role === 'admin')"
               :to="`/evenements/${event.id}/modifier`"
               class="w-full mt-3 py-2.5 px-4 font-semibold rounded-xl border border-gray-200 text-gray-600 hover:border-gray-400 transition-all flex items-center justify-center gap-2 text-sm">
-              ✏️ Modifier / Gérer l'évènement
+              <div class="flex items-center gap-2">
+                <Pen :size="14" color="#6bae38" />
+                <span>Modifier / Gérer l'évènement</span>
+              </div>
             </RouterLink>
           </div>
         </div>
@@ -152,6 +155,7 @@
 import { computed, ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth.store'
+import { MapPin, Users, Pen, Monitor } from 'lucide-vue-next'
 import api from '@/services/api'
 import ConfirmModal from '@/components/ui/ConfirmModal.vue'
 import { isPastEventDate } from '@/utils/eventDate'
