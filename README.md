@@ -72,8 +72,11 @@ gp2m1/
 │   └── vite.config.ts          # Configuration Vite
 ├── database/
 │   └── code.sql                # Script d'initialisation PostgreSQL
+├── output/
+│   └── gp2m1.puml              # Diagramme UML (PlantUML)
 ├── docker-compose.yml          # Orchestration conteneurs (backend + db)
 ├── postman_collection.json     # Collection de tests API
+├── sonar-project.properties    # Configuration SonarQube
 └── README.md                   # Cette documentation
 ```
 
