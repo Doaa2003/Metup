@@ -126,7 +126,8 @@
                 color: isLiked ? '#5E7D58' : '#6b7280',
                 backgroundColor: isLiked ? '#F2F5F0' : 'white'
               }">
-              {{ isLiked ? '❤️ Aimé' : '🤍 J\'aime' }} · {{ event.likesCount || 0 }}
+              <Heart :size="18" :fill="isLiked ? '#ef4444' : 'none'" :color="isLiked ? '#ef4444' : '#6b7280'" />
+              <span>{{ isLiked ? 'Aimé' : "J'aime" }}</span>
             </button>
 
             <p v-if="!authStore.isLoggedIn" class="text-xs text-center text-gray-500 mt-3">
@@ -155,7 +156,7 @@
 import { computed, ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth.store'
-import { MapPin, Users, Pen, Monitor } from 'lucide-vue-next'
+import { MapPin, Users, Pen, Monitor, Heart} from 'lucide-vue-next'
 import api from '@/services/api'
 import ConfirmModal from '@/components/ui/ConfirmModal.vue'
 import { isPastEventDate } from '@/utils/eventDate'
