@@ -74,6 +74,7 @@ gp2m1/
 │   └── code.sql                # Script d'initialisation PostgreSQL
 ├── output/
 │   └── gp2m1.puml              # Diagramme UML (PlantUML)
+├── cahier_des_charges_meetup.pdf  # Cahier des charges du projet
 ├── docker-compose.yml          # Orchestration conteneurs (backend + db)
 ├── postman_collection.json     # Collection de tests API
 ├── sonar-project.properties    # Configuration SonarQube
